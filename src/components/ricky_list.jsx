@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 
 // Troque esta URL pela sua própria API
-const API_URL = "https://rickandmortyapi.com/api";
+const API_URL = "https://rickandmortyapi.com/api/character";
 
-export default function PokemonList() {
+export default function RickyList() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
@@ -17,10 +17,7 @@ export default function PokemonList() {
               .then((res) => res.json())
               .then((details) => ({
                 name: item.name,
-                image:
-                  details.sprites?.other?.["official-artwork"]?.front_default ||
-                  details.sprites?.front_default ||
-                  "https://via.placeholder.com/150?text=No+Image",
+                image:item.image
               }))
           )
         ).then((itemsWithImages) => setItems(itemsWithImages));
