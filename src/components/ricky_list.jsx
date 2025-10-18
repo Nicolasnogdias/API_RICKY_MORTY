@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
+import "../style.css"; // ajuste o caminho conforme sua estrutura
 
-// Troque esta URL pela sua própria API
 const API_URL = "https://rickandmortyapi.com/api/character";
 
 export default function RickyList() {
@@ -10,14 +10,13 @@ export default function RickyList() {
     fetch(API_URL)
       .then((res) => res.json())
       .then((data) => {
-        // Aqui assumimos que a API retorna um array em data.results
         Promise.all(
           data.results.map((item) =>
             fetch(item.url)
               .then((res) => res.json())
-              .then((details) => ({
+              .then(() => ({
                 name: item.name,
-                image:item.image
+                image: item.image,
               }))
           )
         ).then((itemsWithImages) => setItems(itemsWithImages));
@@ -26,28 +25,15 @@ export default function RickyList() {
   }, []);
 
   return (
-    <ul style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+    <ul className="character-list">
       {items.map((item, index) => (
-        <li
-          key={index}
-          style={{
-            listStyle: "none",
-            padding: "10px",
-            background: "#fff",
-            borderRadius: "8px",
-            textAlign: "center",
-            width: "150px",
-            boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-          }}
-        >
+        <li key={index} className="character-item">
           <img
             src={item.image}
             alt={item.name}
-            style={{ width: "120px", height: "120px", objectFit: "contain" }}
+            className="character-image"
           />
-          <p style={{ marginTop: "10px", textTransform: "capitalize" }}>
-            {item.name}
-          </p>
+          <p className="character-name">{item.name}</p>
         </li>
       ))}
     </ul>

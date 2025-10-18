@@ -1,0 +1,31 @@
+body{
+  background-color:rgb(61, 168, 240);
+}
+
+.character-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: rgb(241, 228, 35);
+}
+
+.character-item {
+  list-style: none;
+  padding: 10px;
+  background: #ffd254;
+  border-radius: 8px;
+  text-align: center;
+  width: 150px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.character-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.character-name {
+  margin-top: 10px;
+  text-transform: capitalize;
+}
